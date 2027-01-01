@@ -23,6 +23,7 @@ char RubiksCube::getColorLetter(COLOR color) {
         case COLOR::ORANGE:
             return 'O';
     }
+    throw std::invalid_argument("Invalid colour");
 }
 
 /*
@@ -67,6 +68,7 @@ string RubiksCube::getMove(MOVE ind) {
         case MOVE::B2:
             return "B2";
     }
+    throw std::invalid_argument("Invalid move");
 }
 
 /*
@@ -111,6 +113,7 @@ RubiksCube &RubiksCube::move(MOVE ind) {
         case MOVE::B2:
             return this->b2();
     }
+    throw std::invalid_argument("Invalid move");
 }
 
 /*
@@ -155,6 +158,7 @@ RubiksCube &RubiksCube::invert(MOVE ind) {
         case MOVE::B2:
             return this->b2();
     }
+    throw std::invalid_argument("Invalid move");
 }
 
 void RubiksCube::print() const {

@@ -1,11 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
-project(rubiks_cube_solver)
-
-set(CMAKE_CXX_STANDARD 14)
-
-include_directories(Model)
-
-add_executable(rubiks_cube_solver
-        Model/RubiksCube.cpp
-        Model/RubiksCube.h
-        main.cpp Model/RubiksCube3dArray.cpp Model/RubiksCube1dArray.cpp Model/RubiksCubeBitboard.cpp Solver/DFSSolver.h Solver/BFSSolver.h Solver/IDDFSSolver.h Model/PatternDatabase/PatternDatabase.h Solver/IDAstarSolver.h PatternDatabases/NibbleArray.cpp PatternDatabases/NibbleArray.h PatternDatabases/PatternDatabase.cpp PatternDatabases/PatternDatabase.h PatternDatabases/PermutationIndexer.h PatternDatabases/CornerPatternDatabase.cpp PatternDatabases/CornerPatternDatabase.h PatternDatabases/CornerDBMaker.cpp PatternDatabases/CornerDBMaker.h PatternDatabases/math.cpp PatternDatabases/math.h)
+project(rubiks_cube_solver LANGUAGES CXX)
+find_package(Threads REQUIRED)
+add_executable(rubiks_cube_solver main.cpp Model/RubiksCube.cpp)
+target_compile_features(rubiks_cube_solver PRIVATE cxx_std_17)
+target_link_libraries(rubiks_cube_solver PRIVATE Threads::Threads)
+enable_testing()
+add_test(NAME regression COMMAND rubiks_cube_solver --test)
+add_test(NAME invalid_move COMMAND rubiks_cube_solver invalid)
+set_tests_properties(invalid_move PROPERTIES WILL_FAIL TRUE)
